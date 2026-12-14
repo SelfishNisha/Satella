@@ -3,8 +3,8 @@
 
 // marks hotkeys dirty and posts a rebuild message to the hook thread
 void requestHotkeyRebuild() {
-  g_hotkeysDirty = true;
-  if (g_hookThreadId != 0) {
-    PostThreadMessage(g_hookThreadId, WM_APP + 1, 0, 0);
+  gHotkeysDirty = true;
+  if (gHookThreadId != 0) {
+    PostThreadMessage(gHookThreadId, WM_APP + 1, 0, 0);
   }
 }
