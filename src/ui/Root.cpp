@@ -34,7 +34,7 @@ void Root() {
   hotkeyThread.detach();
 
   // wait a moment for the hook thread to initialize before the app starts doing stuff
-  for (int i = 0; i < 100 && g_hookThreadId == 0; ++i) {
+  for (int i = 0; i < 100 && gHookThreadId == 0; ++i) {
     std::this_thread::sleep_for(std::chrono::milliseconds(10));
   }
 
