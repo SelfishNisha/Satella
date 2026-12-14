@@ -14,18 +14,16 @@ struct HotkeyBinding {
   int id;
 };
 
-extern std::vector<HotkeyBinding> g_hotkeys;
+extern std::vector<HotkeyBinding> gHotkeys;
 
-// Guards g_hotkeys / g_hook so the TUI thread and the hook thread don't
-// touch them at the same time.
-extern std::mutex g_hotkeyMutex;
+// Guards gHotkeys / gHook so the TUI thread and the hook thread don't touch them at the same time.
+inline std::mutex gHotkeyMutex;
 
 // Set by the TUI whenever config.json changes; consumed by the hook thread.
-extern std::atomic<bool> g_hotkeysDirty;
+inline std::atomic<bool> gHotkeysDirty{false};
 
-// Thread id of the thread running the hook message loop (set by
-// installHotkeyHook).
-extern DWORD g_hookThreadId;
+// Thread id of the thread running the hook message loop (set by installHotkeyHook).
+inline DWORD gHookThreadId = 0;
 
 void bindHotkey(int mk, WORD k, int id);
 void handleHotkeys(int hkid);
@@ -45,8 +43,7 @@ void registerHotkeys();
 void installHotkeyHook();
 // Caller must hold g_hotkeyMutex.
 void uninstallHotkeyHook();
-// Rebinds g_hotkeys from config.json and reinstalls the hook. Must run on
-// the hook thread (it owns the hook handle and message loop).
+// Rebinds g_hotkeys from config.json and reinstalls the hook. Must run on the hook thread (it owns the hook handle and message loop).
 void rebindHotkeysOnHookThread();
 
 void preciseSleep(double ms);
