@@ -1,4 +1,5 @@
 #include "ui.h"
+#include "../../lib/cpptui.hpp"
 
 #include <functional>
 
@@ -24,20 +25,26 @@ part<Border> buildMacroCard(const std::string& name, const json& macro) {
   checkbox->text_color = enabled ? Color(158, 206, 106) : Color(96, 100, 130);
   checkbox->focus_color = enabled ? Color(158, 206, 106) : Color(96, 100, 130);
   checkbox->hover_color = enabled ? Color(158, 206, 106) : Color(96, 100, 130);
-  checkbox->on_change = std::bind(&handleMacroToggle, name, border, checkbox, std::placeholders::_1);
+  checkbox->on_change = [name, border, checkbox](bool enabled) {
+    handleMacroToggle(name, border, checkbox, enabled);
+  };
   addMacroCardRow(inner, checkbox, rows);
 
   // base key fields for every macro
-  addMacroFieldRow(inner, "Mod Key", macro.value("Mod Key", std::string("")), name, std::bind(&setMacroFieldValue, name, "Mod Key", std::placeholders::_1), rows);
+  addMacroFieldRow(inner, "Mod Key", macro.value("Mod Key", std::string("")), name,
+    [name](std::string value) { setMacroFieldValue(name, "Mod Key", std::move(value)); }, rows);
 
-  addMacroFieldRow(inner, "Key", macro.value("Key", std::string("")), name, std::bind(&setMacroFieldValue, name, "Key", std::placeholders::_1), rows);
+  addMacroFieldRow(inner, "Key", macro.value("Key", std::string("")), name,
+    [name](std::string value) { setMacroFieldValue(name, "Key", std::move(value)); }, rows);
 
   if (macro.contains("Slots")) {
     auto section = mkpart<Label>("-- Slots");
     section->fg_color = Color(150, 155, 180);
     addMacroCardRow(inner, section, rows);
     for (auto &[slotName, slotVal] : macro["Slots"].items()) {
-      addMacroFieldRow(inner, slotName, slotVal.get<std::string>(), name, std::bind(&setMacroSlotValue, name, slotName, std::placeholders::_1), rows);
+      const std::string slotKey(slotName);
+      addMacroFieldRow(inner, slotKey, slotVal.get<std::string>(), name,
+        [name, slotKey](std::string value) { setMacroSlotValue(name, slotKey, std::move(value)); }, rows);
     }
   }
 
@@ -46,13 +53,15 @@ part<Border> buildMacroCard(const std::string& name, const json& macro) {
     section->fg_color = Color(150, 155, 180);
     addMacroCardRow(inner, section, rows);
     for (auto &[extraName, extraVal] : macro["Extra"].items()) {
+      const std::string extraKey(extraName);
       std::string initial;
       if (extraVal.is_string()) {
         initial = extraVal.get<std::string>();
       } else if (extraVal.is_boolean()) {
         initial = extraVal.get<bool>() ? "true" : "false";
       }
-      addMacroFieldRow(inner, extraName, initial, name, std::bind(&setMacroExtraValue, name, extraName, std::placeholders::_1), rows);
+      addMacroFieldRow(inner, extraKey, initial, name,
+        [name, extraKey](std::string value) { setMacroExtraValue(name, extraKey, std::move(value)); }, rows);
     }
   }
 
