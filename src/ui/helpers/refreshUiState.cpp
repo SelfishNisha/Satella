@@ -14,7 +14,7 @@ void refreshUiState() {
   if (fresh.dump() != gConfig.dump()) {
     gConfig = fresh;
     rebuildMacroCards(gScroll);
-    g_hotkeysDirty = true;
+    gHotkeysDirty = true;
     requestHotkeyRebuild();
     setStatus("Config reloaded from disk", 2500);
   }
