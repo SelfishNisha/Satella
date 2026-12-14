@@ -61,7 +61,7 @@ void registerHotkeys() {
     // The TUI posts this when config.json changes live -> rebind on this
     // thread, which owns the hook handle.
     if (msg.message == WM_APP + 1) {
-      if (g_hotkeysDirty.exchange(false)) {
+      if (gHotkeysDirty.exchange(false)) {
         rebindHotkeysOnHookThread();
       }
       continue;
