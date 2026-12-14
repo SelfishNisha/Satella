@@ -1,6 +1,6 @@
 #include "core.h"
 
-std::vector<HotkeyBinding> g_hotkeys;
+std::vector<HotkeyBinding> gHotkeys;
 
 /**
  * @param mk the key modifier, MOD_ALT, MOD_CONTROL, 0
@@ -10,5 +10,5 @@ std::vector<HotkeyBinding> g_hotkeys;
  * the function sets a keybound for the key combo given to it.
  */
 void bindHotkey(int mk, WORD k, int id) {
-  g_hotkeys.push_back({ (WORD)mk, k, id });
+  gHotkeys.push_back({ (WORD)mk, k, id });
 }
