@@ -13,7 +13,7 @@ void stunSlam(std::vector<std::string> keys, std::vector<ExtraValue> extra) {
 
   keyPress(axe);
   leftClick();
-  preciseSleep(45);  // 1.05 tick
+  preciseSleep(45);  // 0.85 tick
   keyPress(mace);
   leftClick();
   
