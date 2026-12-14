@@ -6,6 +6,6 @@ void notifyConfigChanged() {
   saveConfig(gConfig);
   invalidateConfigCache();
   setStatus("Saved to config.json", 1500);
-  g_hotkeysDirty = true;
+  gHotkeysDirty = true;
   requestHotkeyRebuild();
 }
