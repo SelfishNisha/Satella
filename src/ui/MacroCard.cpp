@@ -1,5 +1,4 @@
 #include "ui.h"
-#include "../../lib/cpptui.hpp"
 
 #include <functional>
 

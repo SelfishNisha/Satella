@@ -4,7 +4,7 @@
 #include <functional>
 #include <string>
 
-#include "../../lib/cpptui.hpp"
+#include <cpptui.hpp>
 #include "../core/config/config.h"
 
 // shared UI state and helper functions for the config editor

@@ -1,4 +1,4 @@
-#include "../../../lib/json.hpp"
+#include <json.hpp>
 #include <vector>
 #include <variant>
 #include <string>

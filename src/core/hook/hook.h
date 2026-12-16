@@ -13,6 +13,7 @@ struct HotkeyRuntime {
 
 inline std::atomic<bool> gPhysKeyState[256] = {};
 inline HHOOK gHook = nullptr;
+inline HHOOK gMouseHook = nullptr;
 inline std::vector<std::unique_ptr<HotkeyRuntime>> gHotkeyRuntime;
 
 void setPhysState(WORD vk, bool down);
@@ -25,3 +26,4 @@ std::vector<size_t> findMatchingHotkeyIndices(WORD vk);
 void dispatchMatchedHotkeys(const std::vector<size_t> &matches);
 void startHoldLoops(const std::vector<size_t> &matches);
 LRESULT CALLBACK LowLevelKeyboardProc(int nCode, WPARAM wParam, LPARAM lParam);
+LRESULT CALLBACK LowLevelMouseProc(int nCode, WPARAM wParam, LPARAM lParam);

@@ -104,6 +104,9 @@ WORD resolveKey(const std::string& key) {
       {"PRTSC", VK_SNAPSHOT},
       {"PAUSE", VK_PAUSE},
       {"BREAK", VK_PAUSE},
+      {"MOUSE_LEFT_BUTTON", VK_LBUTTON},
+      {"MOUSE_MIDDLE_BUTTON", VK_MBUTTON},
+      {"MOUSE_RIGHT_BUTTON", VK_RBUTTON},
       {"MOUSE_SIDE_BUTTON_FRONT", VK_XBUTTON2},
       {"MOUSE_SIDE_BUTTON_BACK", VK_XBUTTON1},
   };

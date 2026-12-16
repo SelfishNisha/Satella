@@ -2,7 +2,7 @@
 #include <atomic>
 #include "core.h"
 #include "config/config.h"
-#include "../../lib/rang.hpp"
+#include <rang.hpp>
 
 // returns the macro name based on their id
 std::string getMacroName(int id) {

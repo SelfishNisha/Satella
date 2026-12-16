@@ -7,4 +7,8 @@ void uninstallHotkeyHook() {
     UnhookWindowsHookEx(gHook);
     gHook = nullptr;
   }
+  if (gMouseHook) {
+    UnhookWindowsHookEx(gMouseHook);
+    gMouseHook = nullptr;
+  }
 }

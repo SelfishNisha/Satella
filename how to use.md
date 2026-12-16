@@ -26,14 +26,17 @@ Example:
 },
 ```
 
-You may have noticed values like `MOUSE_SIDE_BUTTON_FRONT`, these refer to mouse side buttons:
+You may have noticed values like `MOUSE_SIDE_BUTTON_FRONT`; these names refer to mouse buttons
 
 | Value   | Meaning                  |
 | ------- | ------------------------ |
 | `MOUSE_SIDE_BUTTON_FRONT` | Mouse side button, front |
 | `MOUSE_SIDE_BUTTON_BACK` | Mouse side button, back  |
+| `MOUSE_LEFT_BUTTON` | Left mouse button |
+| `MOUSE_MIDDLE_BUTTON` | Middle mouse button / wheel click |
+| `MOUSE_RIGHT_BUTTON` | Right mouse button |
 
-> does this even need explaning?
+These names can be used anywhere a slot expects a mouse-button keybind, and for macro `Key` triggers. For example, set `Mod Key` to `ALT` and `Key` to `MOUSE_RIGHT_BUTTON` to trigger a macro with `ALT` + right-click.
 
 Use these anywhere a slot expects a keybind that is bounded to a mouse side button.
 

@@ -1,7 +1,7 @@
 #include <fstream>
 #include <iostream>
 #include <filesystem>
-#include "../../../lib/json.hpp"
+#include <json.hpp>
 #include "config.h"
 
 namespace fs = std::filesystem;
