@@ -13,6 +13,7 @@ std::string gStatusMsg;
 std::chrono::steady_clock::time_point gStatusExpiry;
 part<ScrollableVertical> gScroll;
 
+// Build the app's root UI, start hotkey handling, and run the event loop.
 void Root() {
   // set the terminal title so the window looks like the app and not a blank console
   SetConsoleTitleA("Satella - Your Cute Little Macro");
