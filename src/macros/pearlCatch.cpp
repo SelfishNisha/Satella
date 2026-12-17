@@ -7,6 +7,10 @@ enum Speed {
   Fast = 50 // 1 tick
 };
 
+/**
+ * @param speed Configured speed label.
+ * @return Its timing value, defaulting to Medium for unknown labels.
+ */
 Speed getSpeed(std::string& speed) {
   if (speed == "Slow")
     return Speed::Slow;
@@ -20,14 +24,18 @@ Speed getSpeed(std::string& speed) {
   return Speed::Medium;
 }
 
+/**
+ * @param speed Timing preset to convert.
+ * @return Delay in milliseconds represented by the preset.
+ */
 int getMs(Speed speed) {
   return static_cast<int>(speed);
 }
 
 /**
- * Pearl Catching is when you throw an ender pearl into the air and a windcharge
- * after inorder to make them hit each other in the air and give you an y level
- * advantage
+ * Throw a pearl, wait for the configured timing, then use a wind charge.
+ * @param keys Macro key slots: pearl key followed by wind-charge key.
+ * @param extra Macro extras; the first value selects the timing preset.
  */
 void pearlCatch(std::vector<std::string> keys, std::vector<ExtraValue> extra) {
   std::string pearl = keys[0];
