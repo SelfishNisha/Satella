@@ -1,5 +1,6 @@
 #include "ui.h"
 
+// Build the help links, keyboard hints, and live status area.
 part<Border> Footer() {
   auto footer = mkpart<Border>();
   // keep the help/footer pane a fixed size so it doesn't push the cards around
