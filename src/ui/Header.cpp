@@ -1,5 +1,6 @@
 #include "ui.h"
 
+// Build the title and hold-to-loop controls shown above the macro cards.
 part<Vertical> Header() {
   auto header = mkpart<Vertical>();
 
