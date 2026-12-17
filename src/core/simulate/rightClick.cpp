@@ -1,5 +1,6 @@
 #include <Windows.h>
 
+// Send a right mouse-button down event followed by a button up event.
 void rightClick() {
   INPUT inputs[2] = {};
 
