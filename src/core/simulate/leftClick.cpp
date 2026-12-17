@@ -1,5 +1,6 @@
 #include <Windows.h>
 
+// Send a left mouse-button down event followed by a button up event.
 void leftClick() {
   INPUT inputs[2] = {};
 
