@@ -1,5 +1,9 @@
 #include "config.h"
 
+/**
+ * @param mn Macro name to read from the configuration.
+ * @return The macro's configured slot keys in configuration order.
+ */
 std::vector<std::string> getKeys(std::string mn) {
   json config = getConfig();
   std::vector<std::string> keys;
