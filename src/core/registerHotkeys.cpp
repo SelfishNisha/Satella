@@ -37,6 +37,7 @@ std::string getMacroName(int id) {
   }
 }
 
+// Load enabled macro bindings, install the hook, and process its message loop.
 void registerHotkeys() {
   json config = getConfig();
   json macros = config["Macros"];
