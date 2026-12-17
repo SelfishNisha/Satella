@@ -2,7 +2,8 @@
 #include "macros.h"
 
 /**
- * When you charge a respawn anchor in overworld or the end it explodes.
+ * Use a respawn anchor, charge it with glowstone, then switch to the totem.
+ * @param keys Macro key slots: anchor, glowstone, and totem.
  */
 void singleAnchor(std::vector<std::string> keys) {
   std::string anchor = keys[0];
