@@ -2,8 +2,9 @@
 #include "macros.h"
 
 /**
- * Stun Slamming is when you disable your opponent's shield mid air and hit them
- * with a mace
+ * Attack with the axe, switch to the mace, and optionally switch back afterward.
+ * @param keys Macro key slots: axe followed by mace.
+ * @param extra Macro extras; the first value is the optional switch-back key.
  */
 void stunSlam(std::vector<std::string> keys, std::vector<ExtraValue> extra) {
   std::string axe = keys[0];
