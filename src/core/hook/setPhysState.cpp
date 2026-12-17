@@ -1,6 +1,10 @@
 #include "hook.h"
 
-// so binding "Shift" matches either physical shift key etc
+/**
+ * Update a physical key state and its generic modifier-key state.
+ * @param vk Virtual-key code whose state changed.
+ * @param down True when the key is pressed; false when released.
+ */
 void setPhysState(WORD vk, bool down) {
   gPhysKeyState[vk] = down;
   switch (vk) {
