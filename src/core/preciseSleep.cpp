@@ -1,6 +1,10 @@
 #include "core.h"
 
+/**
+ * @param ms Delay duration in milliseconds.
+ */
 void preciseSleep(double ms) {
+  // Convert the performance-counter frequency to ticks per millisecond.
   double frequency = [] {
     LARGE_INTEGER f;
     QueryPerformanceFrequency(&f);
@@ -10,6 +14,7 @@ void preciseSleep(double ms) {
   LARGE_INTEGER start;
   QueryPerformanceCounter(&start);
 
+  // Keep yielding until the requested high-resolution delay has elapsed.
   while (true) {
     LARGE_INTEGER now;
     QueryPerformanceCounter(&now);
