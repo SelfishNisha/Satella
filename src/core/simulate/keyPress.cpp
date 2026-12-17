@@ -1,7 +1,8 @@
 #include "../core.h"
 
 /**
- * @param kc Keycode, can be a string or a VK
+ * Send a key press, routing mouse side-button keycodes to their mouse handler.
+ * @param kc Key name or Windows virtual-key code to press.
  */
 void keyPress(std::variant<WORD, std::string> kc) {
   INPUT inputs[2] = {};
