@@ -2,6 +2,10 @@
 
 using ExtraValue = std::variant<bool, std::string>;
 
+/**
+ * @param mn Macro name to read from the configuration.
+ * @return The macro's extra values in configuration order.
+ */
 std::vector<ExtraValue> getExtra(std::string mn) {
   json config = getConfig();
   std::vector<ExtraValue> extraArgs;
