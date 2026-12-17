@@ -1,7 +1,8 @@
 #include "../core.h"
 
 /**
- * @param kc Keycode, can be a string or a VK
+ * Send a mouse side-button press and release.
+ * @param kc Side-button name or Windows virtual-key code.
  */
 void pressSideButton(std::variant<WORD, std::string> kc) {
   WORD keyCode = resolveKey(kc);
