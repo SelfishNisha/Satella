@@ -2,6 +2,10 @@
 #include <unordered_map>
 #include "core.h"
 
+/**
+ * @param key Key name, alias, or single character from the configuration.
+ * @return The matching Windows virtual-key code, or 0 when unknown.
+ */
 WORD resolveKey(const std::string& key) {
   // Single character
   if (key.length() == 1) {
@@ -119,10 +123,13 @@ WORD resolveKey(const std::string& key) {
   return 0;  // Unknown key
 }
 
-// Overload for WORD
+/** @param key Virtual-key code to pass through unchanged. */
 WORD resolveKey(WORD key) { return key; }
 
-// Overload for variant
+/**
+ * @param key Virtual-key code or key name to resolve.
+ * @return The resolved Windows virtual-key code.
+ */
 WORD resolveKey(const std::variant<WORD, std::string>& key) {
   if (std::holds_alternative<WORD>(key)) {
     return std::get<WORD>(key);
