@@ -2,6 +2,11 @@
 
 #include <functional>
 
+/**
+ * @param name Macro name shown on the card.
+ * @param macro Macro configuration used to build the controls.
+ * @return A bordered card containing the macro's editable settings.
+ */
 part<Border> buildMacroCard(const std::string& name, const json& macro) {
   // this card is built from the saved config, so it reflects the current macro state
   bool enabled = macro.contains("Enabled") && macro["Enabled"].get<bool>();
