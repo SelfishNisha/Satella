@@ -28,10 +28,8 @@ struct PixelScanner {
 
 bool initializePixelScanner(PixelScanner& scanner);
 void releasePixelScanner(PixelScanner& scanner);
-
-bool capturePixels(PixelScanner& scanner, const RECT& screenRect,
-                   PixelImage& image);
-bool getPixel(PixelScanner& scanner, int screenX, int screenY,
-              PixelColor& color);
-bool findColor(PixelScanner& scanner, const RECT& screenRect,
-               PixelColor target, int tolerance, POINT& point);
+bool capturePixels(PixelScanner& scanner, const RECT& screenRect, PixelImage& image);
+bool getPixel(PixelScanner& scanner, int screenX, int screenY, PixelColor& color);
+bool findColor(PixelScanner& scanner, const RECT& screenRect, PixelColor target, int tolerance, POINT& point);
+bool getFocusedWindowCenter(POINT& center);
+PixelScanner getPixelScanner();

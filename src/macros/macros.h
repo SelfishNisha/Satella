@@ -11,3 +11,4 @@ void stunSlam(std::vector<std::string> keys, std::vector<ExtraValue> extra);
 void breachSwap(std::vector<std::string> keys);
 void lungeSwap(std::vector<std::string> keys);
 void singleAnchor(std::vector<std::string> keys);
+void triggerBot();
