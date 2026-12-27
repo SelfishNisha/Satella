@@ -26,6 +26,18 @@ bool capturePixels(PixelScanner& scanner, const RECT& screenRect,
               (std::numeric_limits<std::size_t>::max)() / sizeof(PixelColor))) {
     return false;
   }
+
+  // Tiny checks (such as the trigger-bot sample area) are much cheaper as a
+  // direct BitBlt. The DXGI path refreshes and converts a full display frame
+  // even when the caller only needs a handful of pixels.
+  constexpr unsigned long long kSmallCapturePixelLimit = 4096;
+  if (static_cast<unsigned long long>(width) *
+          static_cast<unsigned long long>(height) <=
+      kSmallCapturePixelLimit &&
+      captureGdi(screenRect, image)) {
+    return true;
+  }
+
   // Initialize the reusable scanner state on its first capture.
   if (!scanner.internal && !initializePixelScanner(scanner)) return false;
 
