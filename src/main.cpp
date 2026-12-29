@@ -32,12 +32,7 @@ int main() {
   SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
   setRealtimePriority();
 
-  triggerBot();
-
-  // Keep the process alive while the detached trigger-bot thread runs.
-  for (;;) {
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
-  }
+  Root();
 
   return 0;
 }

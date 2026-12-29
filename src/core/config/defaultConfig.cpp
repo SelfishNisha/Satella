@@ -65,6 +65,14 @@ const json defaultConfig = {
       }}
     }},
 
+    {"Trigger Bot", {
+      {"ID", 6},
+      {"Enabled", false},
+      {"Extra", {
+        {"Crosshair Color", ""}
+      }}
+    }},
+
     {"Panic", {
       {"ID", 999},
       {"Enabled", true},

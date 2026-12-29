@@ -64,8 +64,30 @@ part<Border> buildMacroCard(const std::string& name, const json& macro) {
       } else if (extraVal.is_boolean()) {
         initial = extraVal.get<bool>() ? "true" : "false";
       }
-      addMacroFieldRow(inner, extraKey, initial, name,
-        [name, extraKey](std::string value) { setMacroExtraValue(name, extraKey, std::move(value)); }, rows);
+
+      if (name == "Pearl Catch" && extraKey == "Speed") {
+        auto row = mkpart<Horizontal>();
+        auto label = mkpart<Label>(extraKey);
+        label->fg_color = Color(150, 155, 180);
+
+        auto dropdown = mkpart<Dropdown>(gApp);
+        dropdown->set_options({"Slow", "Medium", "Fast"});
+        dropdown->selected_index = initial == "Slow" ? 0 : initial == "Fast" ? 2 : 1;
+        dropdown->fixed_width = dropdown->width = 22;
+
+        auto changeHandler = saveMacroField(name,
+          [name, extraKey](std::string value) { setMacroExtraValue(name, extraKey, std::move(value)); });
+        dropdown->on_change = [changeHandler](int, std::string value) {
+          changeHandler(std::move(value));
+        };
+
+        row->add(label);
+        row->add(dropdown);
+        addMacroCardRow(inner, row, rows);
+      } else {
+        addMacroFieldRow(inner, extraKey, initial, name,
+          [name, extraKey](std::string value) { setMacroExtraValue(name, extraKey, std::move(value)); }, rows);
+      }
     }
   }
 
